@@ -14,6 +14,7 @@ up = {s: series(0.0008) for s in C.ROT_UNIVERSE+[C.ROT_SAFE]}
 up["SPY"] = up["SPY"][:-3] + [up["SPY"][-3]*0.98, up["SPY"][-3]*0.96, up["SPY"][-3]*0.95]  # creux -> RSI bas
 for s,v in up.items(): FAKE["price"][s]=v[-1]
 FAKE["price"]["BTCUSD"]=50000
+A.KEY = A.SECRET = "test"
 A.account = lambda: {"account_number": "PA123", "trading_blocked": False}
 A.clock = lambda: {"is_open": True, "timestamp": "2026-12-17T15:40:00-05:00", "next_close": "2026-12-17T16:00:00-05:00"}
 A.positions = lambda: [dict(symbol=p["symbol"], qty=str(p["qty"]), qty_available=str(p["qty"]), market_value=str(p["qty"]*FAKE["price"][p["symbol"]]), current_price=str(FAKE["price"][p["symbol"]])) for p in FAKE["positions"]]
