@@ -1,0 +1,35 @@
+name: agent-papier
+on:
+  schedule:
+    - cron: "5 * * * *"            # toutes les heures, 24h/24 (crypto + surveillance)
+    - cron: "25,40 19,20 * * 1-5"  # fin de séance US (heure d'été et d'hiver)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: agent
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Passage de l'agent
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          EXECUTE: ${{ vars.EXECUTE }}
+          PAUSE: ${{ vars.PAUSE }}
+          BOT_CAPITAL: ${{ vars.BOT_CAPITAL }}
+        run: python -m bot.main
+      - name: Sauvegarde de l'état et du journal
+        if: always()
+        run: |
+          git config user.name "agent-papier"
+          git config user.email "agent-papier@users.noreply.github.com"
+          git add state.json journal/ || true
+          git diff --cached --quiet || git commit -m "journal $(date -u +%F_%H%M)"
+          git push || true
