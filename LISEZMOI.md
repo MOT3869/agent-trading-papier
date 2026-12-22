@@ -19,3 +19,12 @@ Compte papier uniquement : aucun argent réel. Capital fictif de l'agent : 100 $
 ## Journal
 - journal/passages.csv : valeur de l'agent à chaque passage.
 - journal/ordres.csv : chaque ordre exécuté.
+
+## Moteur intraday (scalper, bot/scalp.py)
+- Cassure de la plage d'ouverture de 30 minutes (9 h 30 à 10 h, heure de New York) sur NVDA, AMD, MSFT, AAPL, AMZN et TSLA.
+- Achat si le cours casse le haut, vente à découvert s'il casse le bas (compte papier).
+- Stop de l'autre côté de la plage et objectif à 2 fois la plage, posés chez Alpaca dès l'entrée.
+- Risque 0,5 % du capital par trade, une entrée par action et par jour, rien après 15 h 30, tout fermé à 15 h 55.
+- Arrêt des nouvelles entrées si la journée perd plus de 2 % du capital.
+- Capital fictif : 10 000 $ (variable SCALP_CAPITAL).
+- Base : Zarattini et Aziz (2023), « Can Day Trading Really Be Profitable? », et nos tests sur 58 séances. Résultat positif sur la période récente, proche de zéro sur la première moitié : à surveiller.
