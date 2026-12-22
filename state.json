@@ -3,7 +3,7 @@
   "crypto_entry": null,
   "crypto_w": 0.0,
   "halted": false,
-  "peak": 100.0,
+  "peak": 10000.0,
   "rebound": {},
   "rotation_month": "",
   "rotation_w": {},
