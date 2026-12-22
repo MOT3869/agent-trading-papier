@@ -2,7 +2,7 @@ name: agent-papier
 on:
   schedule:
     - cron: "5 * * * *"            # toutes les heures, 24h/24 (crypto + surveillance)
-    - cron: "25,40 19,20 * * 1-5"  # fin de séance US (heure d'été et d'hiver)
+    - cron: "30 17-20 * * 1-5"      # fin de séance US (plusieurs essais, GitHub retarde parfois)
   workflow_dispatch: {}
 permissions:
   contents: write

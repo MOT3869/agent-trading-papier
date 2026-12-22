@@ -7,12 +7,12 @@ STATE = os.path.join(ROOT, "state.json")
 J_TRADES = os.path.join(ROOT, "journal", "ordres.csv")
 J_RUNS = os.path.join(ROOT, "journal", "passages.csv")
 
-def log(*a): print(dt.datetime.utcnow().strftime("%H:%M:%S"), *a, flush=True)
+def log(*a): print(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%H:%M:%S"), *a, flush=True)
 
 def load_state():
     if os.path.exists(STATE):
         return json.load(open(STATE))
-    return {"start": dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "peak": C.BOT_CAPITAL,
+    return {"start": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%SZ"), "peak": C.BOT_CAPITAL,
             "halted": False, "rotation_w": {}, "rotation_month": "", "rebound": {}, "crypto_day": "",
             "crypto_w": 0.0, "crypto_entry": None}
 
@@ -45,7 +45,7 @@ def main():
         sys.exit("ARRÊT : ce n'est pas un compte papier.")
     if acct.get("trading_blocked") or acct.get("account_blocked"):
         sys.exit("ARRÊT : compte bloqué.")
-    now = dt.datetime.utcnow(); today = now.strftime("%Y-%m-%d")
+    now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None); today = now.strftime("%Y-%m-%d")
     pos = {norm(p["symbol"]): p for p in A.positions() if norm(p["symbol"]) in {norm(s) for s in C.WHITELIST}}
     mv = {s: float(p["market_value"]) for s, p in pos.items()}
     cash = bot_cash(st)
@@ -62,11 +62,11 @@ def main():
 
     clk = A.clock()
     mins_to_close = (dt.datetime.fromisoformat(clk["next_close"]) - dt.datetime.fromisoformat(clk["timestamp"])).total_seconds() / 60
-    stock_window = clk["is_open"] and (mins_to_close <= 35 or os.getenv("FORCE_STOCKS") == "1")
+    stock_window = clk["is_open"] and (mins_to_close <= 180 or os.getenv("FORCE_STOCKS") == "1")
 
     targets = {}   # symbole -> $ cible ; None = ne pas toucher
     if not st["halted"]:
-        # --- Actions / ETF : seulement dans les 35 dernières minutes de séance ---
+        # --- Actions / ETF : seulement dans les 3 dernières heures de séance ---
         if stock_window:
             start = (now - dt.timedelta(days=420)).strftime("%Y-%m-%d")
             syms = sorted(set(C.ROT_UNIVERSE + [C.ROT_SAFE] + C.MR_UNIVERSE))
