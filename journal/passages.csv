@@ -2,3 +2,4 @@ date_utc,valeur_agent_usd,liquidites_usd,ordres,mode,arrete
 2026-12-22T13:18:25,100.0,100.0,0,simulation,False
 2026-12-22T16:39:33,10000.0,10000.0,0,reel-papier,False
 2026-12-22T21:53:11,10000.0,10000.0,0,reel-papier,False
+2026-12-22T22:18:48,10000.0,10000.0,0,reel-papier,False
