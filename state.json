@@ -5,7 +5,10 @@
   "halted": false,
   "peak": 10034.460200770161,
   "rebound": {},
-  "rotation_month": "",
-  "rotation_w": {},
+  "rotation_month": "2026-12",
+  "rotation_w": {
+    "SHY": 0.7777777777777779,
+    "SPY": 0.2222222222222222
+  },
   "start": "2026-12-22T13:18:25Z"
 }
