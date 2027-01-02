@@ -49,3 +49,4 @@ date_utc,valeur_agent_usd,liquidites_usd,ordres,mode,arrete
 2027-01-01T22:39:53,9977.07,4502.18,0,reel-papier,False
 2027-01-01T22:51:10,9973.48,4502.18,0,reel-papier,False
 2027-01-02T03:20:20,9970.46,4994.8,1,reel-papier,False
+2027-01-02T11:19:38,9970.3,4994.8,0,reel-papier,False
